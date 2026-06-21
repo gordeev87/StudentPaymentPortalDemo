@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Student Payment Portal</title>
+    <link href="~/Content/site.css" rel="stylesheet" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-content">
+            <div>
+                <div class="brand">Student Payment Portal</div>
+                <div class="subtitle">Личный кабинет оплаты обучения</div>
+            </div>
+            <nav>
+                @Html.ActionLink("Выход", "Index", "Home")
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        @RenderBody()
+    </main>
+</body>
+</html>

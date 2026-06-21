@@ -1,0 +1,54 @@
+﻿@model StudentPaymentPortalDemo.Web.ViewModels.GatewayViewModel
+@{
+    ViewBag.Title = "MTS BANK Payment Gateway";
+}
+
+<div class="gateway-header">
+    <div class="gateway-logo">MTS BANK</div>
+    <div>Payment Gateway</div>
+</div>
+
+<div class="grid two">
+    <div class="card">
+        <h2>Данные платежа</h2>
+        <table class="details">
+            <tr><th>Студент</th><td>@Model.StudentFullName</td></tr>
+            <tr><th>Договор</th><td>@Model.ContractNumber</td></tr>
+            <tr><th>Семестр</th><td>@Model.SemesterName</td></tr>
+            <tr><th>Сумма</th><td>@Model.Amount.ToString("N2") руб.</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Оплата банковской картой</h2>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert">@Model.ErrorMessage</div>
+        }
+
+        @using (Html.BeginForm("Process", "Gateway", FormMethod.Post))
+        {
+            <input type="hidden" name="invoiceId" value="@Model.InvoiceId" />
+
+            <label>Номер карты</label>
+            <input type="text" name="cardNumber" placeholder="XXXX XXXX XXXX XXXX" />
+
+            <div class="grid two compact">
+                <div>
+                    <label>Срок действия</label>
+                    <input type="text" name="expiry" placeholder="12/29" />
+                </div>
+                <div>
+                    <label>CVV</label>
+                    <input type="password" name="cvv" placeholder="123" />
+                </div>
+            </div>
+
+            <label>Имя держателя карты</label>
+            <input type="text" name="cardholder" placeholder="CARDHOLDER NAME" />
+
+            <button type="submit" class="btn primary full">Оплатить</button>
+        }
+    </div>
+</div>

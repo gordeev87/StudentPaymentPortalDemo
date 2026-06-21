@@ -1,0 +1,26 @@
+﻿@{
+    ViewBag.Title = "Вход";
+}
+
+<section class="login-page">
+    <div class="card login-card">
+        <h1>Личный кабинет студента</h1>
+        <p class="muted">Введите логин и пароль для перехода к оплате обучения.</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert">@ViewBag.Error</div>
+        }
+
+        @using (Html.BeginForm("Index", "Home", FormMethod.Post))
+        {
+            <label>Логин</label>
+            <input type="text" name="login" value="@ViewBag.Login" placeholder="name" />
+
+            <label>Пароль</label>
+            <input type="password" name="password" placeholder="password" />
+
+            <button type="submit" class="btn primary full">Войти</button>
+        }
+    </div>
+</section>

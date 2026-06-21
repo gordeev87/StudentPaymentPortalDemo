@@ -1,0 +1,32 @@
+﻿@model StudentPaymentPortalDemo.Web.ViewModels.PaymentResultViewModel
+@{
+    ViewBag.Title = "Результат оплаты";
+    var success = Model.Status == "Paid";
+}
+
+<div class="card result-card">
+    @if (success)
+    {
+        <h1 class="success">Ваш платеж успешен</h1>
+    }
+    else
+    {
+        <h1 class="declined">Платеж не выполнен</h1>
+    }
+
+    <table class="details">
+        <tr><th>ФИО студента</th><td>@Model.StudentFullName</td></tr>
+        <tr><th>Номер договора</th><td>@Model.ContractNumber</td></tr>
+        <tr><th>Семестр</th><td>@Model.SemesterName</td></tr>
+        <tr><th>Сумма</th><td>@Model.Amount.ToString("N2") руб.</td></tr>
+        <tr><th>Шлюз</th><td>@Model.GatewayName</td></tr>
+        <tr><th>Транзакция</th><td>@Model.GatewayTransactionId</td></tr>
+        <tr><th>Карта</th><td>@Model.CardMask</td></tr>
+        <tr><th>Код авторизации</th><td>@Model.AuthorizationCode</td></tr>
+        <tr><th>Сообщение</th><td>@Model.GatewayMessage</td></tr>
+    </table>
+
+    <p>
+        @Html.ActionLink("Вернуться к выбору семестра", "Index", "Payments", null, new { @class = "btn secondary" })
+    </p>
+</div>

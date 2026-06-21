@@ -1,0 +1,26 @@
+﻿@model StudentPaymentPortalDemo.Web.ViewModels.PaymentConfirmationViewModel
+@{
+    ViewBag.Title = "Подтверждение оплаты";
+}
+
+<div class="page-title">
+    <h1>Подтверждение оплаты</h1>
+    <p>Проверьте данные перед переходом на страницу платежного шлюза.</p>
+</div>
+
+<div class="card">
+    <table class="details">
+        <tr><th>ФИО студента</th><td>@Model.StudentFullName</td></tr>
+        <tr><th>Группа</th><td>@Model.GroupName</td></tr>
+        <tr><th>Номер договора</th><td>@Model.ContractNumber</td></tr>
+        <tr><th>Семестр</th><td>@Model.SemesterName</td></tr>
+        <tr><th>Сумма</th><td>@Model.Amount.ToString("N2") руб.</td></tr>
+        <tr><th>Статус</th><td>@Model.Status</td></tr>
+    </table>
+
+    @using (Html.BeginForm("StartPayment", "Payments", FormMethod.Post))
+    {
+        <input type="hidden" name="invoiceId" value="@Model.InvoiceId" />
+        <button type="submit" class="btn primary">Перейти к оплате</button>
+    }
+</div>

@@ -1,0 +1,24 @@
+﻿@model StudentPaymentPortalDemo.Web.ViewModels.PaymentIndexViewModel
+@{
+    ViewBag.Title = "Оплата обучения";
+}
+
+<div class="page-title">
+    <h1>Оплата образовательных услуг</h1>
+    <p>Выберите семестр для получения данных по договору и сумме начисления.</p>
+</div>
+
+<div class="card">
+    @if (!string.IsNullOrEmpty(Model.Message))
+    {
+        <div class="alert">@Model.Message</div>
+    }
+
+    @using (Html.BeginForm("Index", "Payments", FormMethod.Post))
+    {
+        <label>Семестр</label>
+        @Html.DropDownListFor(m => m.SelectedSemesterId, Model.Semesters, "-- выберите семестр --")
+
+        <button type="submit" class="btn primary">Получить начисление</button>
+    }
+</div>
