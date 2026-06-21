@@ -1,0 +1,12 @@
+.vs/
+[Bb]in/
+[Oo]bj/
+packages/
+*.user
+*.suo
+*.cache
+*.log
+*.dbmdl
+*.jfm
+App_Data/*.mdf
+App_Data/*.ldf
